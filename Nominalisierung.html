@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verb + Präposition → Nominalausdruck (C1)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.4em;
+    }
+
+    .task {
+      background: #fff;
+      padding: 16px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    select {
+      margin-top: 8px;
+      padding: 6px;
+      width: 100%;
+      font-size: 1em;
+    }
+
+    .correct {
+      border-left: 6px solid #28a745;
+      background: #eaf7ee;
+    }
+
+    .wrong {
+      border-left: 6px solid #dc3545;
+      background: #fbeaea;
+    }
+
+    .controls {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 1em;
+      margin: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Verb + Präposition → Nominalausdruck (C1)</h1>
+<p><strong>Aufgabe:</strong> Ersetze die Verbkonstruktion durch einen passenden Nominalausdruck.</p>
+
+<div class="task" data-correct="die Auswirkungen auf">
+1. Der zunehmende Konkurrenzdruck <strong>wirkt sich auf</strong> das soziale Verhalten aus.
+<select>
+  <option value="">-- auswählen --</option>
+  <option>die Auswirkungen auf</option>
+  <option>der Einfluss von</option>
+  <option>die Beziehung zu</option>
+</select>
+</div>
+
+<div class="task" data-correct="der Hinweis auf">
+2. Die Ergebnisse <strong>deuten auf</strong> eine langfristige Veränderung hin.
+<select>
+  <option value="">-- auswählen --</option>
+  <option>der Hinweis auf</option>
+  <option>die Abhängigkeit von</option>
+  <option>die Ursache für</option>
+</select>
+</div>
+
+<div class="task" data-correct="die Folge von">
+3. Dauerhafter Leistungsdruck <strong>führt zu</strong> einem Rückgang der Hilfsbereitschaft.
+<select>
+  <option value="">-- auswählen --</option>
+  <option>die Folge von</option>
+  <option>die Wirkung auf</option>
+  <option>der Zusammenhang mit</option>
+</select>
+</div>
+
+<div class="task" data-correct="die Abhängigkeit von">
+4. Kooperatives Verhalten <strong>hängt von</strong> der Struktur des Bildungssystems ab.
+<select>
+  <option value="">-- auswählen --</option>
+  <option>die Abhängigkeit von</option>
+  <option>die Wirkung auf</option>
+  <option>die Bedeutung für</option>
+</select>
+</div>
+
+<div class="task" data-correct="der Bezug auf">
+5. Die Analyse <strong>bezieht sich auf</strong> das soziale Verhalten von Jugendlichen.
+<select>
+  <option value="">-- auswählen --</option>
+  <option>der Bezug auf</option>
+  <option>die Ursache von</option>
+  <option>die Abhängigkeit von</option>
+</select>
+</div>
+
+<div class="task" data-correct="der Unterschied in">
+6. Die Gruppen <strong>unterscheiden sich in</strong> ihrem Sozialverhalten.
+<select>
+  <option value="">-- auswählen --</option>
+  <option>der Unterschied in</option>
+  <option>die Wirkung auf</option>
+  <option>die Folge von</option>
+</select>
+</div>
+
+<div class="task" data-correct="die Entwicklung zu">
+7. Misstrauen <strong>entwickelt sich zu</strong> einer stabilen Eigenschaft.
+<select>
+  <option value="">-- auswählen --</option>
+  <option>die Entwicklung zu</option>
+  <option>die Ursache für</option>
+  <option>der Zusammenhang mit</option>
+</select>
+</div>
+
+<div class="task" data-correct="die Rückführung auf">
+8. Die Veränderungen sind <strong>auf frühe Erfahrungen zurückzuführen</strong>.
+<select>
+  <option value="">-- auswählen --</option>
+  <option>die Rückführung auf</option>
+  <option>die Wirkung auf</option>
+  <option>die Folge von</option>
+</select>
+</div>
+
+<div class="task" data-correct="die Grundlage von">
+9. Die Schlussfolgerungen <strong>basieren auf</strong> umfangreichen Daten.
+<select>
+  <option value="">-- auswählen --</option>
+  <option>die Grundlage von</option>
+  <option>die Ursache für</option>
+  <option>der Hinweis auf</option>
+</select>
+</div>
+
+<div class="task" data-correct="der Schluss auf">
+10. Aus dem Verhalten lässt sich <strong>auf</strong> langfristige Folgen <strong>schließen</strong>.
+<select>
+  <option value="">-- auswählen --</option>
+  <option>der Schluss auf</option>
+  <option>die Abhängigkeit von</option>
+  <option>die Wirkung auf</option>
+</select>
+</div>
+
+<div class="controls">
+  <button onclick="check()">Überprüfen</button>
+  <button onclick="reset()">Zurücksetzen</button>
+</div>
+
+<script>
+function check() {
+  document.querySelectorAll(".task").forEach(task => {
+    const select = task.querySelector("select");
+    task.classList.remove("correct", "wrong");
+    if (select.value === task.dataset.correct) {
+      task.classList.add("correct");
+    } else {
+      task.classList.add("wrong");
+    }
+  });
+}
+
+function reset() {
+  document.querySelectorAll("select").forEach(s => s.value = "");
+  document.querySelectorAll(".task").forEach(task =>
+    task.classList.remove("correct", "wrong")
+  );
+}
+</script>
+
+</body>
+</html>
+
+
+

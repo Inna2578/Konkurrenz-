@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Verben mit Präpositionen – Multiple Choice</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 30px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+    }
+    .task {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 18px;
+      border-radius: 6px;
+    }
+    .options label {
+      display: block;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+    .correct {
+      background-color: #d4edda;
+    }
+    .wrong {
+      background-color: #f8d7da;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Verben mit Präpositionen – Multiple Choice</h1>
+<p><strong>Aufgabe:</strong> Wähle die richtige Präposition <em>und</em> den passenden Artikel im richtigen Kasus.</p>
+
+<div class="task" data-correct="auf den sozialen Zusammenhalt">
+1. Der zunehmende Konkurrenzdruck wirkt sich stark ___ aus.<br><br>
+<div class="options">
+<label><input type="radio" name="q1"> auf den sozialen Zusammenhalt</label>
+<label><input type="radio" name="q1"> mit dem sozialen Zusammenhalt</label>
+<label><input type="radio" name="q1"> für dem sozialen Zusammenhalt</label>
+</div>
+</div>
+
+<div class="task" data-correct="auf eine langfristige Veränderung">
+2. Die aktuellen Forschungsergebnisse deuten ___ hin.<br><br>
+<div class="options">
+<label><input type="radio" name="q2"> auf eine langfristige Veränderung</label>
+<label><input type="radio" name="q2"> an einer langfristigen Veränderung</label>
+<label><input type="radio" name="q2"> über eine langfristige Veränderung</label>
+</div>
+</div>
+
+<div class="task" data-correct="zu einem Rückgang">
+3. Intensiver Leistungswettbewerb kann langfristig ___ führen.<br><br>
+<div class="options">
+<label><input type="radio" name="q3"> zu einem Rückgang</label>
+<label><input type="radio" name="q3"> mit einem Rückgang</label>
+<label><input type="radio" name="q3"> für einen Rückgang</label>
+</div>
+</div>
+
+<div class="task" data-correct="von dem sozialen Umfeld">
+4. Kooperatives Verhalten hängt stark ___ ab.<br><br>
+<div class="options">
+<label><input type="radio" name="q4"> von dem sozialen Umfeld</label>
+<label><input type="radio" name="q4"> aus dem sozialen Umfeld</label>
+<label><input type="radio" name="q4"> über das soziale Umfeld</label>
+</div>
+</div>
+
+<div class="task" data-correct="auf das Verhalten">
+5. Die Untersuchung bezieht sich ___ von Jugendlichen.<br><br>
+<div class="options">
+<label><input type="radio" name="q5"> auf das Verhalten</label>
+<label><input type="radio" name="q5"> an dem Verhalten</label>
+<label><input type="radio" name="q5"> über dem Verhalten</label>
+</div>
+</div>
+
+<div class="task" data-correct="in dem Ausmaß">
+6. Die Gruppen unterscheiden sich deutlich ___.<br><br>
+<div class="options">
+<label><input type="radio" name="q6"> in dem Ausmaß</label>
+<label><input type="radio" name="q6"> von dem Ausmaß</label>
+<label><input type="radio" name="q6"> auf das Ausmaß</label>
+</div>
+</div>
+
+<div class="task" data-correct="zu einer stabilen Eigenschaft">
+7. Argwohn kann sich langfristig ___ entwickeln.<br><br>
+<div class="options">
+<label><input type="radio" name="q7"> zu einer stabilen Eigenschaft</label>
+<label><input type="radio" name="q7"> in einer stabilen Eigenschaft</label>
+<label><input type="radio" name="q7"> auf eine stabile Eigenschaft</label>
+</div>
+</div>
+
+<div class="task" data-correct="auf frühe Wettbewerbserfahrungen">
+8. Der Rückgang der Hilfsbereitschaft ist ___ zurückzuführen.<br><br>
+<div class="options">
+<label><input type="radio" name="q8"> auf frühe Wettbewerbserfahrungen</label>
+<label><input type="radio" name="q8"> von frühen Wettbewerbserfahrungen</label>
+<label><input type="radio" name="q8"> über frühe Wettbewerbserfahrungen</label>
+</div>
+</div>
+
+<div class="task" data-correct="auf einer umfangreichen Datenerhebung">
+9. Die Studie basiert ___.<br><br>
+<div class="options">
+<label><input type="radio" name="q9"> auf einer umfangreichen Datenerhebung</label>
+<label><input type="radio" name="q9"> mit einer umfangreichen Datenerhebung</label>
+<label><input type="radio" name="q9"> an einer umfangreichen Datenerhebung</label>
+</div>
+</div>
+
+<div class="task" data-correct="auf eine nachhaltige Veränderung">
+10. Aus dem Verhalten lässt sich ___ schließen.<br><br>
+<div class="options">
+<label><input type="radio" name="q10"> auf eine nachhaltige Veränderung</label>
+<label><input type="radio" name="q10"> über eine nachhaltige Veränderung</label>
+<label><input type="radio" name="q10"> von einer nachhaltigen Veränderung</label>
+</div>
+</div>
+
+<button onclick="check()">Überprüfen</button>
+<button onclick="reset()">Zurücksetzen</button>
+
+<script>
+function check() {
+  document.querySelectorAll(".task").forEach(task => {
+    const correct = task.dataset.correct;
+    const selected = task.querySelector("input:checked");
+    task.classList.remove("correct", "wrong");
+    if (selected && selected.parentElement.textContent.trim() === correct) {
+      task.classList.add("correct");
+    } else {
+      task.classList.add("wrong");
+    }
+  });
+}
+
+function reset() {
+  document.querySelectorAll("input").forEach(i => i.checked = false);
+  document.querySelectorAll(".task").forEach(task => {
+    task.classList.remove("correct", "wrong");
+  });
+}
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adjektive ersetzen – Freie Eingabe (B2–C1)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.4em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      text-align: center;
+      font-size: 0.95em;
+      margin-bottom: 20px;
+    }
+
+    .task {
+      background: #fff;
+      padding: 18px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .task strong {
+      color: #c0392b;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 1em;
+      margin-top: 10px;
+    }
+
+    .correct {
+      border-left: 6px solid #28a745;
+      background: #eaf7ee;
+    }
+
+    .wrong {
+      border-left: 6px solid #dc3545;
+      background: #fbeaea;
+    }
+
+    .solution {
+      margin-top: 6px;
+      font-size: 0.9em;
+      color: #555;
+      display: none;
+    }
+
+    .controls {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 1em;
+      margin: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Adjektive ersetzen – Freie Version (B2–C1)</h1>
+<p>Ersetze das <strong>markierte Adjektiv</strong> durch ein passendes <strong>Synonym</strong>.</p>
+
+<div class="task" data-solution="zeitlich begrenzte">
+  Der Wettbewerb hatte nur <strong>kurzfristige</strong> Effekte auf das Sozialverhalten.
+  <input type="text" placeholder="Synonym eingeben">
+  <div class="solution">Mögliche Lösung: <em>zeitlich begrenzte</em></div>
+</div>
+
+<div class="task" data-solution="dauerhafte">
+  Die Reform zeigte <strong>bleibende</strong> Auswirkungen auf die Zusammenarbeit.
+  <input type="text" placeholder="Synonym eingeben">
+  <div class="solution">Mögliche Lösung: <em>dauerhafte</em></div>
+</div>
+
+<div class="task" data-solution="umfangreich konzipiertes">
+  Es handelte sich um ein <strong>großangelegtes</strong> Bildungsexperiment.
+  <input type="text" placeholder="Synonym eingeben">
+  <div class="solution">Mögliche Lösung: <em>umfangreich konzipiertes</em></div>
+</div>
+
+<div class="task" data-solution="so bezeichnete">
+  Das <strong>sogenannte</strong> Leistungsprinzip wurde kritisch hinterfragt.
+  <input type="text" placeholder="Synonym eingeben">
+  <div class="solution">Mögliche Lösung: <em>so bezeichnete</em></div>
+</div>
+
+<div class="task" data-solution="strukturell schlechtergestellte">
+  Sozial <strong>benachteiligte</strong> Jugendliche waren besonders betroffen.
+  <input type="text" placeholder="Synonym eingeben">
+  <div class="solution">Mögliche Lösung: <em>strukturell schlechtergestellte</em></div>
+</div>
+
+<div class="task" data-solution="statistisch bedeutsamen">
+  Der Leistungsdruck führte zu <strong>signifikanten</strong> Unterschieden.
+  <input type="text" placeholder="Synonym eingeben">
+  <div class="solution">Mögliche Lösung: <em>statistisch bedeutsamen</em></div>
+</div>
+
+<div class="task" data-solution="umfassende">
+  Die Studie zeigte <strong>weitreichende</strong> Folgen für das System.
+  <input type="text" placeholder="Synonym eingeben">
+  <div class="solution">Mögliche Lösung: <em>umfassende</em></div>
+</div>
+
+<div class="task" data-solution="nur vermeintliche">
+  Die <strong>scheinbare</strong> Fairness verdeckte strukturelle Probleme.
+  <input type="text" placeholder="Synonym eingeben">
+  <div class="solution">Mögliche Lösung: <em>nur vermeintliche</em></div>
+</div>
+
+<div class="task" data-solution="nicht intendierten">
+  Es kam zu <strong>unbeabsichtigten</strong> Nebenwirkungen.
+  <input type="text" placeholder="Synonym eingeben">
+  <div class="solution">Mögliche Lösung: <em>nicht intendierten</em></div>
+</div>
+
+<div class="controls">
+  <button onclick="check()">Überprüfen</button>
+  <button onclick="reset()">Zurücksetzen</button>
+</div>
+
+<script>
+function normalize(str) {
+  return str.toLowerCase().trim();
+}
+
+function check() {
+  document.querySelectorAll(".task").forEach(task => {
+    const input = task.querySelector("input");
+    const solution = task.dataset.solution;
+    const solDiv = task.querySelector(".solution");
+
+    task.classList.remove("correct", "wrong");
+
+    if (normalize(input.value) === normalize(solution)) {
+      task.classList.add("correct");
+    } else {
+      task.classList.add("wrong");
+      solDiv.style.display = "block";
+    }
+  });
+}
+
+function reset() {
+  document.querySelectorAll(".task").forEach(task => {
+    task.classList.remove("correct", "wrong");
+    task.querySelector("input").value = "";
+    task.querySelector(".solution").style.display = "none";
+  });
+}
+</script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wortschatz – Synonyme (Touch, C1)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.3em;
+    }
+
+    p {
+      text-align: center;
+      font-size: 0.95em;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 700px) {
+      .container {
+        flex-direction: row;
+        gap: 40px;
+      }
+    }
+
+    .column {
+      flex: 1;
+    }
+
+    .item {
+      background: #fff;
+      padding: 14px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.95em;
+    }
+
+    .item.selected {
+      background: #dbeafe;
+    }
+
+    .item.correct {
+      background: #d4edda;
+      pointer-events: none;
+    }
+
+    .item.wrong {
+      background: #f8d7da;
+    }
+
+    .controls {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Wortschatz – Synonyme (C1)</h1>
+<p>Tippe zuerst auf den <strong>Synonym</strong>, dann auf das passende <strong>Wort</strong>.</p>
+
+<div class="container">
+  <div class="column" id="words"></div>
+  <div class="column" id="synonyms"></div>
+</div>
+
+<div class="controls">
+  <button onclick="shuffleAll()">🔀 Перемешать</button>
+</div>
+
+<script>
+const pairs = [
+  ["Konkurrenzdruck", "intensiver Leistungszwang"],
+  ["Argwohn", "misstrauische Haltung"],
+  ["Hilfsbereitschaft", "Bereitschaft zur Unterstützung"],
+  ["Vertrauen", "gegenseitige Verlässlichkeit"],
+  ["Prosozialität", "soziale Orientierung"],
+  ["Rückgang", "deutliche Abnahme"],
+  ["Persönlichkeitsentwicklung", "Formung individueller Eigenschaften"],
+  ["kausal", "ursächlich bedingt"],
+  ["nachhaltig", "langfristig wirksam"],
+  ["signifikant", "statistisch bedeutsam"],
+  ["gesellschaftlich relevant", "für die Gesellschaft bedeutsam"],
+  ["Altruismus", "uneigennütziges Verhalten"],
+  ["soziale Kompetenz", "Fähigkeit zu sozialem Handeln"],
+  ["Nebenwirkung", "unerwünschter Begleiteffekt"],
+  ["Zusammenhalt", "stabile Gruppenkohäsion"]
+];
+
+let selectedWord = null;
+let selectedSynonym = null;
+
+function shuffle(arr) {
+  return arr.sort(() => Math.random() - 0.5);
+}
+
+function render() {
+  const wordsDiv = document.getElementById("words");
+  const synDiv = document.getElementById("synonyms");
+  wordsDiv.innerHTML = "";
+  synDiv.innerHTML = "";
+
+  shuffle([...pairs]).forEach(([word]) => {
+    const div = document.createElement("div");
+    div.className = "item";
+    div.textContent = word;
+    div.onclick = () => selectWord(div);
+    wordsDiv.appendChild(div);
+  });
+
+  shuffle([...pairs]).forEach(([word, syn]) => {
+    const div = document.createElement("div");
+    div.className = "item";
+    div.textContent = syn;
+    div.dataset.word = word;
+    div.onclick = () => selectSynonym(div);
+    synDiv.appendChild(div);
+  });
+}
+
+function selectWord(el) {
+  if (!selectedSynonym) return;
+  selectedWord = el;
+  checkMatch();
+}
+
+function selectSynonym(el) {
+  clearSelection();
+  selectedSynonym = el;
+  el.classList.add("selected");
+}
+
+function checkMatch() {
+  if (!selectedWord || !selectedSynonym) return;
+
+  if (selectedSynonym.dataset.word === selectedWord.textContent) {
+    selectedWord.classList.add("correct");
+    selectedSynonym.classList.add("correct");
+  } else {
+    selectedWord.classList.add("wrong");
+    selectedSynonym.classList.add("wrong");
+    setTimeout(() => {
+      selectedWord.classList.remove("wrong");
+      selectedSynonym.classList.remove("wrong");
+    }, 900);
+  }
+
+  selectedWord = null;
+  selectedSynonym.classList.remove("selected");
+  selectedSynonym = null;
+}
+
+function clearSelection() {
+  document.querySelectorAll(".item.selected").forEach(el =>
+    el.classList.remove("selected")
+  );
+}
+
+function shuffleAll() {
+  selectedWord = null;
+  selectedSynonym = null;
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
+
+

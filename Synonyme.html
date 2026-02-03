@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Wortschatz – Synonyme (C1)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 30px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      margin-top: 30px;
+    }
+
+    .column {
+      width: 45%;
+    }
+
+    .item {
+      background: #fff;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .item.selected {
+      background: #dbeafe;
+    }
+
+    .item.correct {
+      background: #d4edda;
+      pointer-events: none;
+    }
+
+    .item.wrong {
+      background: #f8d7da;
+    }
+
+    .controls {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Wortschatz – Synonyme (C1)</h1>
+<p><strong>Aufgabe:</strong> Klicke zuerst auf ein Wort, dann auf das passende Synonym.</p>
+
+<div class="container">
+  <div class="column" id="words"></div>
+  <div class="column" id="synonyms"></div>
+</div>
+
+<div class="controls">
+  <button onclick="shuffleAll()">🔀 Перемешать</button>
+</div>
+
+<script>
+const pairs = [
+  ["Konkurrenzdruck", "intensiver Leistungszwang"],
+  ["Argwohn", "misstrauische Haltung"],
+  ["Hilfsbereitschaft", "Bereitschaft zur Unterstützung"],
+  ["Vertrauen", "gegenseitige Verlässlichkeit"],
+  ["Prosozialität", "soziale Orientierung"],
+  ["Rückgang", "deutliche Abnahme"],
+  ["Persönlichkeitsentwicklung", "Formung individueller Eigenschaften"],
+  ["kausal", "ursächlich bedingt"],
+  ["nachhaltig", "langfristig wirksam"],
+  ["signifikant", "statistisch bedeutsam"],
+  ["gesellschaftlich relevant", "für die Gesellschaft bedeutsam"],
+  ["Altruismus", "uneigennütziges Verhalten"],
+  ["soziale Kompetenz", "Fähigkeit zu sozialem Handeln"],
+  ["Nebenwirkung", "unerwünschter Begleiteffekt"],
+  ["Zusammenhalt", "stabile Gruppenkohäsion"]
+];
+
+let selectedWord = null;
+let selectedSynonym = null;
+
+function shuffle(array) {
+  return array.sort(() => Math.random() - 0.5);
+}
+
+function render() {
+  const wordsDiv = document.getElementById("words");
+  const synDiv = document.getElementById("synonyms");
+  wordsDiv.innerHTML = "";
+  synDiv.innerHTML = "";
+
+  shuffle([...pairs]).forEach(([word]) => {
+    const div = document.createElement("div");
+    div.className = "item";
+    div.textContent = word;
+    div.onclick = () => selectWord(div);
+    wordsDiv.appendChild(div);
+  });
+
+  shuffle([...pairs]).forEach(([, syn]) => {
+    const div = document.createElement("div");
+    div.className = "item";
+    div.textContent = syn;
+    div.onclick = () => selectSynonym(div);
+    synDiv.appendChild(div);
+  });
+}
+
+function selectWord(el) {
+  clearSelection("word");
+  selectedWord = el;
+  el.classList.add("selected");
+  checkMatch();
+}
+
+function selectSynonym(el) {
+  clearSelection("syn");
+  selectedSynonym = el;
+  el.classList.add("selected");
+  checkMatch();
+}
+
+function checkMatch() {
+  if (!selectedWord || !selectedSynonym) return;
+
+  const pair = pairs.find(p => p[0] === selectedWord.textContent);
+
+  if (pair && pair[1] === selectedSynonym.textContent) {
+    selectedWord.classList.add("correct");
+    selectedSynonym.classList.add("correct");
+  } else {
+    selectedWord.classList.add("wrong");
+    selectedSynonym.classList.add("wrong");
+    setTimeout(() => {
+      selectedWord.classList.remove("wrong");
+      selectedSynonym.classList.remove("wrong");
+    }, 800);
+  }
+
+  selectedWord.classList.remove("selected");
+  selectedSynonym.classList.remove("selected");
+  selectedWord = null;
+  selectedSynonym = null;
+}
+
+function clearSelection(type) {
+  document.querySelectorAll(".item.selected").forEach(el => {
+    el.classList.remove("selected");
+  });
+}
+
+function shuffleAll() {
+  selectedWord = null;
+  selectedSynonym = null;
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
+

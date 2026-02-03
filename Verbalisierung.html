@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nominalisierung → Verb (C1)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    h1 {
+      font-size: 1.4em;
+      margin-bottom: 15px;
+    }
+
+    .card-container {
+      perspective: 1000px;
+      max-width: 800px;
+      margin: 0 auto 20px;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      min-height: 230px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s;
+      cursor: pointer;
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .side {
+      position: absolute;
+      width: 100%;
+      min-height: 230px;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      padding: 25px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05em;
+      line-height: 1.5;
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .back {
+      background: #eef6ff;
+      transform: rotateY(180deg);
+    }
+
+    .controls {
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px 18px;
+      margin: 6px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    .counter {
+      margin-top: 10px;
+      font-size: 0.9em;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Nominalisierung → Verb-Präposition (C1)</h1>
+<p>Tippe auf die Karte, um die <strong>Verbform</strong> zu sehen.</p>
+
+<div class="card-container">
+  <div class="card" id="card" onclick="flipCard()">
+    <div class="side front" id="front"></div>
+    <div class="side back" id="back"></div>
+  </div>
+</div>
+
+<div class="controls">
+  <button onclick="prevCard()">⬅️ Назад</button>
+  <button onclick="nextCard()">Вперёд ➡️</button>
+  <button onclick="shuffleCards()">🔀 Перемешать</button>
+</div>
+
+<div class="counter" id="counter"></div>
+
+<script>
+const cards = [
+  {
+    front: "Der zunehmende Leistungsdruck hat deutliche Auswirkungen auf das soziale Klima.",
+    back: "Der zunehmende Leistungsdruck <strong>wirkt sich auf</strong> das soziale Klima aus."
+  },
+  {
+    front: "Mehrere empirische Befunde liefern Hinweise auf strukturelle Defizite im Bildungssystem.",
+    back: "Mehrere empirische Befunde <strong>deuten auf</strong> strukturelle Defizite im Bildungssystem hin."
+  },
+  {
+    front: "Einseitige Bewertungskriterien haben die Folge einer Verzerrung der Lernergebnisse.",
+    back: "Einseitige Bewertungskriterien <strong>führen zu</strong> einer Verzerrung der Lernergebnisse."
+  },
+  {
+    front: "Der Grad der Kooperation zeigt eine starke Abhängigkeit von der Gruppenkonstellation.",
+    back: "Der Grad der Kooperation <strong>hängt von</strong> der Gruppenkonstellation ab."
+  },
+  {
+    front: "Die Untersuchung weist einen klaren Bezug auf soziale Interaktionsformen auf.",
+    back: "Die Untersuchung <strong>bezieht sich auf</strong> soziale Interaktionsformen."
+  },
+  {
+    front: "Zwischen den beiden Modellen besteht ein grundlegender Unterschied in der Zielsetzung.",
+    back: "Die beiden Modelle <strong>unterscheiden sich in</strong> ihrer Zielsetzung."
+  },
+  {
+    front: "Es lässt sich eine fortschreitende Entwicklung zu stabilen Belastungsmustern beobachten.",
+    back: "Es lässt sich beobachten, dass sich Belastungsmuster <strong>zu</strong> stabilen Strukturen <strong>entwickeln</strong>."
+  },
+  {
+    front: "Die festgestellten Veränderungen lassen sich durch eine Rückführung auf frühe Selektion erklären.",
+    back: "Die festgestellten Veränderungen <strong>sind auf</strong> frühe Selektion <strong>zurückzuführen</strong>."
+  },
+  {
+    front: "Die Analyse hat ihre Grundlage in qualitativen Interviews.",
+    back: "Die Analyse <strong>basiert auf</strong> qualitativen Interviews."
+  },
+  {
+    front: "Aus den beobachteten Verhaltensmustern ergibt sich der Schluss auf langfristige Effekte.",
+    back: "Aus den beobachteten Verhaltensmustern <strong>lässt sich auf</strong> langfristige Effekte <strong>schließen</strong>."
+  }
+];
+
+let index = 0;
+
+const frontEl = document.getElementById("front");
+const backEl = document.getElementById("back");
+const cardEl = document.getElementById("card");
+const counterEl = document.getElementById("counter");
+
+function renderCard() {
+  cardEl.classList.remove("flipped");
+  frontEl.textContent = cards[index].front;
+  backEl.innerHTML = cards[index].back;
+  counterEl.textContent = `Карточка ${index + 1} из ${cards.length}`;
+}
+
+function flipCard() {
+  cardEl.classList.toggle("flipped");
+}
+
+function nextCard() {
+  index = (index + 1) % cards.length;
+  renderCard();
+}
+
+function prevCard() {
+  index = (index - 1 + cards.length) % cards.length;
+  renderCard();
+}
+
+function shuffleCards() {
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  index = 0;
+  renderCard();
+}
+
+renderCard();
+</script>
+
+</body>
+</html>
+
+

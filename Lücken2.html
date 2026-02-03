@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Wortschatz – Konkurrenzdruck</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 30px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+    }
+    .wordbox {
+      background: #ffffff;
+      border: 2px solid #ccc;
+      padding: 15px;
+      margin-bottom: 25px;
+    }
+    .wordbox strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+    .wordbox span {
+      display: inline-block;
+      margin: 6px 10px;
+      padding: 4px 8px;
+      background: #eee;
+      border-radius: 4px;
+    }
+    .sentence {
+      margin-bottom: 18px;
+    }
+    input {
+      padding: 5px;
+      font-size: 1em;
+      width: 220px;
+    }
+    .correct {
+      background-color: #d4edda;
+    }
+    .wrong {
+      background-color: #f8d7da;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Wortschatzübung – Konkurrenzdruck</h1>
+
+<div class="wordbox">
+  <strong>Wörter im Kasten:</strong>
+  <span>Konkurrenzdruck</span>
+  <span>Argwohn</span>
+  <span>Hilfsbereitschaft</span>
+  <span>Vertrauen</span>
+  <span>Prosozialität</span>
+  <span>Rückgang</span>
+  <span>Persönlichkeitsentwicklung</span>
+  <span>hemmen</span>
+  <span>wirken</span>
+  <span>auf</span>
+  <span>fördern</span>
+  <span>deuten</span>
+  <span>hin auf</span>
+  <span>kausaler</span>
+  <span>nachhaltig</span>
+  <span>signifikant</span>
+  <span>gesellschaftlich relevant</span>
+</div>
+
+<div class="sentence">1. Starker 
+  <input data-answer="Konkurrenzdruck"> 
+  im schulischen Umfeld kann das Verhalten von Jugendlichen nachhaltig prägen.
+</div>
+
+<div class="sentence">2. In Gruppen mit hohem Leistungsdruck entwickelt sich häufig 
+  <input data-answer="Argwohn"> 
+  gegenüber Mitschülerinnen und Mitschülern.
+</div>
+
+<div class="sentence">3. Langfristiger Wettbewerb kann die 
+  <input data-answer="Hilfsbereitschaft"> 
+  innerhalb einer Lerngruppe deutlich verringern.
+</div>
+
+<div class="sentence">4. Soziales Lernen basiert wesentlich auf 
+  <input data-answer="Vertrauen">, 
+  Mitgefühl und Kooperation.
+</div>
+
+<div class="sentence">5. Die Studie untersuchte verschiedene Facetten der 
+  <input data-answer="Prosozialität"> 
+  bei Jugendlichen.
+</div>
+
+<div class="sentence">6. Am Ende der Schulzeit zeigte sich ein deutlicher 
+  <input data-answer="Rückgang"> 
+  des Hilfsverhaltens.
+</div>
+
+<div class="sentence">7. Solche Erfahrungen können die 
+  <input data-answer="Persönlichkeitsentwicklung"> 
+  junger Menschen nachhaltig beeinflussen.
+</div>
+
+<div class="sentence">8. Konkurrenz kann kooperatives Verhalten erheblich 
+  <input data-answer="hemmen">.
+</div>
+
+<div class="sentence">9. Die Ergebnisse der Untersuchung 
+  <input data-answer="wirken"> 
+  stark 
+  <input data-answer="auf"> 
+  die soziale Entwicklung der Teilnehmenden.
+</div>
+
+<div class="sentence">10. Pädagogische Maßnahmen können prosoziales Verhalten 
+  <input data-answer="fördern">.
+</div>
+
+<div class="sentence">11. Die Befunde 
+  <input data-answer="deuten"> 
+  eindeutig 
+  <input data-answer="hin auf"> 
+  langfristige Auswirkungen schulischer Wettbewerbssysteme.
+</div>
+
+<div class="sentence">12. Zwischen Konkurrenzdruck und sinkender Hilfsbereitschaft besteht ein 
+  <input data-answer="kausaler"> 
+  Zusammenhang.
+</div>
+
+<div class="sentence">13. Die beobachteten Veränderungen blieben auch Jahre später 
+  <input data-answer="nachhaltig"> 
+  bestehen.
+</div>
+
+<div class="sentence">14. Die Unterschiede zwischen den Gruppen waren statistisch 
+  <input data-answer="signifikant">.
+</div>
+
+<div class="sentence">15. Prosozialität gilt als 
+  <input data-answer="gesellschaftlich relevant"> 
+  für den gesellschaftlichen Zusammenhalt.
+</div>
+
+<button onclick="checkAnswers()">Überprüfen</button>
+<button onclick="resetAnswers()">Zurücksetzen</button>
+
+<script>
+function checkAnswers() {
+  const inputs = document.querySelectorAll("input");
+  inputs.forEach(input => {
+    const correct = input.dataset.answer.toLowerCase().trim();
+    const user = input.value.toLowerCase().trim();
+    if (user === correct) {
+      input.classList.add("correct");
+      input.classList.remove("wrong");
+    } else {
+      input.classList.add("wrong");
+      input.classList.remove("correct");
+    }
+  });
+}
+
+function resetAnswers() {
+  const inputs = document.querySelectorAll("input");
+  inputs.forEach(input => {
+    input.value = "";
+    input.classList.remove("correct", "wrong");
+  });
+}
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Wortschatz – Antonyme (Drag & Drop, C1)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 30px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      margin-top: 30px;
+    }
+
+    .column {
+      width: 45%;
+    }
+
+    .item {
+      background: #fff;
+      padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .dropzone {
+      min-height: 40px;
+      margin-top: 8px;
+      padding: 8px;
+      border: 2px dashed #bbb;
+      border-radius: 6px;
+      background: #fafafa;
+    }
+
+    .draggable {
+      cursor: grab;
+    }
+
+    .correct {
+      background: #d4edda;
+      border-color: #28a745;
+    }
+
+    .wrong {
+      background: #f8d7da;
+      border-color: #dc3545;
+    }
+
+    .controls {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Wortschatz – Antonyme (Drag & Drop, C1)</h1>
+<p><strong>Aufgabe:</strong> Ziehe die passenden Antonyme zu den jeweiligen Wörtern.</p>
+
+<div class="container">
+  <div class="column" id="words"></div>
+  <div class="column" id="antonyms"></div>
+</div>
+
+<div class="controls">
+  <button onclick="shuffleAll()">🔀 Перемешать</button>
+</div>
+
+<script>
+const pairs = [
+  ["Konkurrenzdruck", "Kooperationsfreiheit"],
+  ["Argwohn", "Vertrauensbereitschaft"],
+  ["Hilfsbereitschaft", "Gleichgültigkeit"],
+  ["Vertrauen", "Misstrauen"],
+  ["Prosozialität", "Egoismus"],
+  ["Rückgang", "Zunahme"],
+  ["Persönlichkeitsentwicklung", "Persönlichkeitsstagnation"],
+  ["kausal", "zufallsbedingt"],
+  ["nachhaltig", "kurzfristig"],
+  ["signifikant", "unerheblich"],
+  ["gesellschaftlich relevant", "gesellschaftlich belanglos"],
+  ["Altruismus", "Egozentrik"],
+  ["soziale Kompetenz", "soziale Inkompetenz"],
+  ["Nebenwirkung", "Hauptwirkung"],
+  ["Zusammenhalt", "Zerfall"]
+];
+
+function shuffle(arr) {
+  return arr.sort(() => Math.random() - 0.5);
+}
+
+function render() {
+  const wordsDiv = document.getElementById("words");
+  const antDiv = document.getElementById("antonyms");
+  wordsDiv.innerHTML = "";
+  antDiv.innerHTML = "";
+
+  shuffle([...pairs]).forEach(([word]) => {
+    const wordDiv = document.createElement("div");
+    wordDiv.className = "item";
+    wordDiv.innerHTML = `<strong>${word}</strong>
+      <div class="dropzone" data-word="${word}"></div>`;
+    wordsDiv.appendChild(wordDiv);
+  });
+
+  shuffle([...pairs]).forEach(([word, ant]) => {
+    const antDivItem = document.createElement("div");
+    antDivItem.className = "item draggable";
+    antDivItem.textContent = ant;
+    antDivItem.draggable = true;
+    antDivItem.dataset.word = word;
+
+    antDivItem.addEventListener("dragstart", e => {
+      e.dataTransfer.setData("text/plain", JSON.stringify({
+        word: word,
+        ant: ant
+      }));
+    });
+
+    antDiv.appendChild(antDivItem);
+  });
+
+  document.querySelectorAll(".dropzone").forEach(zone => {
+    zone.addEventListener("dragover", e => e.preventDefault());
+
+    zone.addEventListener("drop", e => {
+      e.preventDefault();
+      const data = JSON.parse(e.dataTransfer.getData("text/plain"));
+      const correctWord = zone.dataset.word;
+
+      zone.textContent = data.ant;
+
+      if (data.word === correctWord) {
+        zone.classList.add("correct");
+        zone.classList.remove("wrong");
+      } else {
+        zone.classList.add("wrong");
+        zone.classList.remove("correct");
+        setTimeout(() => {
+          zone.textContent = "";
+          zone.classList.remove("wrong");
+        }, 900);
+      }
+    });
+  });
+}
+
+function shuffleAll() {
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
+

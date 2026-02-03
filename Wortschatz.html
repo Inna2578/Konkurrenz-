@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Flashcards Wortschatz C1 (RU–DE)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .card-container {
+      perspective: 1000px;
+      margin: 0 auto 20px;
+      width: 750px;
+      max-width: 100%;
+    }
+
+    .card {
+      width: 100%;
+      min-height: 260px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s;
+      cursor: pointer;
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .side {
+      position: absolute;
+      width: 100%;
+      min-height: 260px;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      padding: 25px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15em;
+      line-height: 1.5;
+      background: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .back {
+      transform: rotateY(180deg);
+      background: #eef6ff;
+    }
+
+    .controls {
+      margin-top: 25px;
+    }
+
+    .controls button {
+      padding: 10px 18px;
+      margin: 6px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    .counter {
+      margin-top: 10px;
+      font-size: 0.9em;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Flashcards – Wortschatz zum Text (C1)</h1>
+
+<div class="card-container">
+  <div class="card" id="card" onclick="flipCard()">
+    <div class="side front" id="front"></div>
+    <div class="side back" id="back"></div>
+  </div>
+</div>
+
+<div class="controls">
+  <button onclick="prevCard()">⬅️ Назад</button>
+  <button onclick="nextCard()">Вперёд ➡️</button>
+  <button onclick="shuffleCards()">🔀 Перемешать</button>
+</div>
+
+<div class="counter" id="counter"></div>
+
+<script>
+const cards = [
+  {
+    ru: "Постоянное давление со стороны системы оценивания формирует у учащихся ощущение соперничества.",
+    de: "Der anhaltende Konkurrenzdruck innerhalb des Bewertungssystems prägt bei Lernenden ein dauerhaftes Gefühl der Rivalität."
+  },
+  {
+    ru: "Недостаток прозрачных правил может со временем вызвать скрытое недоверие между участниками.",
+    de: "Der Mangel an transparenten Regeln kann langfristig Argwohn unter den Beteiligten hervorrufen."
+  },
+  {
+    ru: "В среде, где успех измеряется исключительно результатами, готовность помогать заметно снижается.",
+    de: "In einem Umfeld, in dem Erfolg ausschließlich über Leistung definiert wird, nimmt die Hilfsbereitschaft deutlich ab."
+  },
+  {
+    ru: "Социальное взаимодействие невозможно без базового доверия между членами группы.",
+    de: "Soziale Interaktion ist ohne grundlegendes Vertrauen zwischen den Gruppenmitgliedern nicht denkbar."
+  },
+  {
+    ru: "Исследование рассматривало склонность к социально ориентированному поведению у подростков.",
+    de: "Die Studie untersuchte die Ausprägung von Prosozialität bei Jugendlichen."
+  },
+  {
+    ru: "В ходе наблюдений был зафиксирован устойчивый спад коллективной поддержки.",
+    de: "Im Verlauf der Beobachtungen wurde ein anhaltender Rückgang kollektiver Unterstützung festgestellt."
+  },
+  {
+    ru: "Школьная среда играет ключевую роль в формировании личности.",
+    de: "Das schulische Umfeld spielt eine zentrale Rolle für die Persönlichkeitsentwicklung."
+  },
+  {
+    ru: "Между уровнем конкуренции и социальным поведением была выявлена причинно-следственная связь.",
+    de: "Zwischen dem Ausmaß von Konkurrenz und sozialem Verhalten wurde ein kausaler Zusammenhang festgestellt."
+  },
+  {
+    ru: "Наблюдаемые изменения сохранялись и спустя несколько лет после окончания эксперимента.",
+    de: "Die beobachteten Veränderungen erwiesen sich auch Jahre nach Abschluss des Experiments als nachhaltig."
+  },
+  {
+    ru: "Различия между группами оказались статистически значимыми.",
+    de: "Die Unterschiede zwischen den Gruppen waren statistisch signifikant."
+  },
+  {
+    ru: "Влияние образовательной политики выходит далеко за рамки отдельных школ.",
+    de: "Die Auswirkungen bildungspolitischer Maßnahmen sind gesellschaftlich relevant."
+  },
+  {
+    ru: "Бескорыстное поведение редко поощряется в условиях жёсткой конкуренции.",
+    de: "Altruismus wird unter Bedingungen starken Wettbewerbs nur selten gefördert."
+  },
+  {
+    ru: "Навыки социального взаимодействия формируются не только через учебные достижения.",
+    de: "Soziale Kompetenz entwickelt sich nicht allein durch schulische Leistungen."
+  },
+  {
+    ru: "Реформы могут иметь непредвиденные побочные эффекты.",
+    de: "Reformen können unbeabsichtigte Nebenwirkungen mit sich bringen."
+  },
+  {
+    ru: "Общее чувство принадлежности укрепляет коллектив.",
+    de: "Ein starkes Gefühl des Zusammenhalts stärkt das Kollektiv."
+  }
+];
+
+let index = 0;
+
+const front = document.getElementById("front");
+const back = document.getElementById("back");
+const card = document.getElementById("card");
+const counter = document.getElementById("counter");
+
+function renderCard() {
+  card.classList.remove("flipped");
+  front.textContent = cards[index].ru;
+  back.textContent = cards[index].de;
+  counter.textContent = `Карточка ${index + 1} из ${cards.length}`;
+}
+
+function flipCard() {
+  card.classList.toggle("flipped");
+}
+
+function nextCard() {
+  index = (index + 1) % cards.length;
+  renderCard();
+}
+
+function prevCard() {
+  index = (index - 1 + cards.length) % cards.length;
+  renderCard();
+}
+
+function shuffleCards() {
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  index = 0;
+  renderCard();
+}
+
+renderCard();
+</script>
+
+</body>
+</html>
+
+

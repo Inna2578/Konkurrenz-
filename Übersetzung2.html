@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Flashcards RU–DE (C1)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .card-container {
+      perspective: 1000px;
+      margin: 0 auto 20px;
+      width: 700px;
+      max-width: 100%;
+    }
+
+    .card {
+      width: 100%;
+      min-height: 260px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s;
+      cursor: pointer;
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .side {
+      position: absolute;
+      width: 100%;
+      min-height: 260px;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      padding: 25px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15em;
+      line-height: 1.5;
+      background: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .back {
+      transform: rotateY(180deg);
+      background: #eef6ff;
+    }
+
+    .controls {
+      margin-top: 25px;
+    }
+
+    .controls button {
+      padding: 10px 18px;
+      margin: 6px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    .counter {
+      margin-top: 10px;
+      font-size: 0.9em;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Flashcards – Verben mit Präpositionen (C1)</h1>
+
+<div class="card-container">
+  <div class="card" id="card" onclick="flipCard()">
+    <div class="side front" id="front"></div>
+    <div class="side back" id="back"></div>
+  </div>
+</div>
+
+<div class="controls">
+  <button onclick="prevCard()">⬅️ Назад</button>
+  <button onclick="nextCard()">Вперёд ➡️</button>
+  <button onclick="shuffleCards()">🔀 Перемешать</button>
+</div>
+
+<div class="counter" id="counter"></div>
+
+<script>
+const cards = [
+  {
+    ru: "Долгосрочные последствия образовательной конкуренции существенно влияют на социальную сплочённость внутри школьных коллективов.",
+    de: "Die langfristigen Folgen der Bildungskonkurrenz wirken sich erheblich auf den sozialen Zusammenhalt innerhalb schulischer Gruppen aus."
+  },
+  {
+    ru: "Результаты многолетнего исследования указывают на постепенное снижение готовности помогать другим.",
+    de: "Die Ergebnisse der mehrjährigen Studie deuten auf einen allmählichen Rückgang der Hilfsbereitschaft hin."
+  },
+  {
+    ru: "Постоянное сравнение успеваемости учащихся может привести к утрате доверия между сверстниками.",
+    de: "Der permanente Leistungsvergleich unter Schülerinnen und Schülern kann zum Verlust von Vertrauen unter Gleichaltrigen führen."
+  },
+  {
+    ru: "То, насколько подростки готовы к сотрудничеству, во многом зависит от структуры образовательной системы.",
+    de: "Inwieweit Jugendliche zur Kooperation bereit sind, hängt in hohem Maße von der Struktur des Bildungssystems ab."
+  },
+  {
+    ru: "Данный анализ относится исключительно к социальному поведению учащихся в условиях конкуренции.",
+    de: "Die vorliegende Analyse bezieht sich ausschließlich auf das soziale Verhalten von Lernenden unter Wettbewerbsbedingungen."
+  },
+  {
+    ru: "Экспериментальная и контрольная группы существенно различались по уровню просоциального поведения.",
+    de: "Die Experimental- und die Kontrollgruppe unterschieden sich signifikant im Ausmaß prosozialen Verhaltens."
+  },
+  {
+    ru: "В условиях постоянного давления недоверие может со временем развиться в устойчивую черту личности.",
+    de: "Unter dauerhaftem Leistungsdruck kann sich Misstrauen im Laufe der Zeit zu einer stabilen Persönlichkeitseigenschaft entwickeln."
+  },
+  {
+    ru: "Выявленные изменения в поведении участников во многом обусловлены ранним опытом школьной селекции.",
+    de: "Die festgestellten Verhaltensänderungen sind weitgehend auf frühe Erfahrungen schulischer Selektion zurückzuführen."
+  },
+  {
+    ru: "Выводы исследования основываются на обширных эмпирических данных, собранных на протяжении нескольких лет.",
+    de: "Die Schlussfolgerungen der Studie basieren auf umfangreichen empirischen Daten, die über mehrere Jahre hinweg erhoben wurden."
+  },
+  {
+    ru: "На основании наблюдаемых моделей поведения можно сделать вывод о долгосрочных последствиях конкурентного обучения.",
+    de: "Auf der Grundlage der beobachteten Verhaltensmuster lässt sich auf langfristige Auswirkungen kompetitiver Lernumgebungen schließen."
+  }
+];
+
+let index = 0;
+
+const front = document.getElementById("front");
+const back = document.getElementById("back");
+const card = document.getElementById("card");
+const counter = document.getElementById("counter");
+
+function renderCard() {
+  card.classList.remove("flipped");
+  front.textContent = cards[index].ru;
+  back.textContent = cards[index].de;
+  counter.textContent = `Карточка ${index + 1} из ${cards.length}`;
+}
+
+function flipCard() {
+  card.classList.toggle("flipped");
+}
+
+function nextCard() {
+  index = (index + 1) % cards.length;
+  renderCard();
+}
+
+function prevCard() {
+  index = (index - 1 + cards.length) % cards.length;
+  renderCard();
+}
+
+function shuffleCards() {
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  index = 0;
+  renderCard();
+}
+
+renderCard();
+</script>
+
+</body>
+</html>
+

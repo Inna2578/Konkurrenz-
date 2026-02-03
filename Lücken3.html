@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Wortschatz – Konkurrenzdruck</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 30px;
+      max-width: 950px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+    }
+
+    .wordbox {
+      background: #ffffff;
+      border: 2px solid #ccc;
+      padding: 15px;
+      margin-bottom: 25px;
+    }
+
+    .wordbox strong {
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .word {
+      display: inline-block;
+      margin: 6px;
+      padding: 6px 10px;
+      background: #eaeaea;
+      border-radius: 4px;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .sentence {
+      margin-bottom: 18px;
+    }
+
+    .dropzone {
+      display: inline-block;
+      min-width: 220px;
+      padding: 6px;
+      background: #fff;
+      border: 2px dashed #bbb;
+      vertical-align: middle;
+    }
+
+    .correct {
+      background-color: #d4edda !important;
+      border-color: #28a745;
+    }
+
+    .wrong {
+      background-color: #f8d7da !important;
+      border-color: #dc3545;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Wortschatzübung – Konkurrenzdruck</h1>
+
+<div class="wordbox">
+  <strong>Wörter im Kasten (ziehen & ablegen):</strong>
+  <div id="words"></div>
+</div>
+
+<div class="sentence">1. Starker 
+  <span class="dropzone" data-answer="Konkurrenzdruck"></span> 
+  im schulischen Umfeld kann das Verhalten von Jugendlichen nachhaltig prägen.
+</div>
+
+<div class="sentence">2. In Gruppen mit hohem Leistungsdruck entwickelt sich häufig 
+  <span class="dropzone" data-answer="Argwohn"></span>.
+</div>
+
+<div class="sentence">3. Langfristiger Wettbewerb kann die 
+  <span class="dropzone" data-answer="Hilfsbereitschaft"></span> 
+  innerhalb einer Lerngruppe deutlich verringern.
+</div>
+
+<div class="sentence">4. Soziales Lernen basiert wesentlich auf 
+  <span class="dropzone" data-answer="Vertrauen"></span>.
+</div>
+
+<div class="sentence">5. Die Studie untersuchte verschiedene Facetten der 
+  <span class="dropzone" data-answer="Prosozialität"></span>.
+</div>
+
+<div class="sentence">6. Am Ende der Schulzeit zeigte sich ein deutlicher 
+  <span class="dropzone" data-answer="Rückgang"></span>.
+</div>
+
+<div class="sentence">7. Solche Erfahrungen können die 
+  <span class="dropzone" data-answer="Persönlichkeitsentwicklung"></span> 
+  junger Menschen nachhaltig beeinflussen.
+</div>
+
+<div class="sentence">8. Konkurrenz kann kooperatives Verhalten erheblich 
+  <span class="dropzone" data-answer="hemmen"></span>.
+</div>
+
+<div class="sentence">9. Die Ergebnisse der Untersuchung 
+  <span class="dropzone" data-answer="wirken"></span> 
+  stark 
+  <span class="dropzone" data-answer="auf"></span> 
+  die soziale Entwicklung der Teilnehmenden.
+</div>
+
+<div class="sentence">10. Pädagogische Maßnahmen können prosoziales Verhalten 
+  <span class="dropzone" data-answer="fördern"></span>.
+</div>
+
+<div class="sentence">11. Die Befunde 
+  <span class="dropzone" data-answer="deuten"></span> 
+  eindeutig 
+  <span class="dropzone" data-answer="hin auf"></span> 
+  langfristige Auswirkungen schulischer Wettbewerbssysteme.
+</div>
+
+<div class="sentence">12. Zwischen Konkurrenzdruck und sinkender Hilfsbereitschaft besteht ein 
+  <span class="dropzone" data-answer="kausaler"></span> 
+  Zusammenhang.
+</div>
+
+<div class="sentence">13. Die beobachteten Veränderungen blieben auch Jahre später 
+  <span class="dropzone" data-answer="nachhaltig"></span> 
+  bestehen.
+</div>
+
+<div class="sentence">14. Die Unterschiede zwischen den Gruppen waren statistisch 
+  <span class="dropzone" data-answer="signifikant"></span>.
+</div>
+
+<div class="sentence">15. Prosozialität gilt als 
+  <span class="dropzone" data-answer="gesellschaftlich relevant"></span>.
+</div>
+
+<button onclick="check()">Überprüfen</button>
+<button onclick="reset()">Zurücksetzen</button>
+
+<script>
+const words = [
+  "Konkurrenzdruck","Argwohn","Hilfsbereitschaft","Vertrauen","Prosozialität",
+  "Rückgang","Persönlichkeitsentwicklung","hemmen","wirken","auf",
+  "fördern","deuten","hin auf","kausaler","nachhaltig","signifikant",
+  "gesellschaftlich relevant"
+];
+
+// Zufälliges Mischen
+words.sort(() => Math.random() - 0.5);
+
+const wordBox = document.getElementById("words");
+
+words.forEach(word => {
+  const span = document.createElement("span");
+  span.className = "word";
+  span.textContent = word;
+  span.draggable = true;
+
+  span.addEventListener("dragstart", e => {
+    e.dataTransfer.setData("text", word);
+  });
+
+  wordBox.appendChild(span);
+});
+
+// Dropzones
+document.querySelectorAll(".dropzone").forEach(zone => {
+  zone.addEventListener("dragover", e => e.preventDefault());
+  zone.addEventListener("drop", e => {
+    e.preventDefault();
+    zone.textContent = e.dataTransfer.getData("text");
+  });
+});
+
+function check() {
+  document.querySelectorAll(".dropzone").forEach(zone => {
+    if (zone.textContent.trim() === zone.dataset.answer) {
+      zone.classList.add("correct");
+      zone.classList.remove("wrong");
+    } else {
+      zone.classList.add("wrong");
+      zone.classList.remove("correct");
+    }
+  });
+}
+
+function reset() {
+  document.querySelectorAll(".dropzone").forEach(zone => {
+    zone.textContent = "";
+    zone.classList.remove("correct", "wrong");
+  });
+}
+</script>
+
+</body>
+</html>
+

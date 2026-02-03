@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deutsch Übungen</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --bg-color: #f4f6f8;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        main {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .exercise-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .exercise-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100px;
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .exercise-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .exercise-meta {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* Install Prompt */
+        #install-prompt {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        #install-prompt button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 15px;
+            margin-left: auto;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🇩🇪 Deutsch Aufgaben</h1>
+    </header>
+
+    <main>
+        <p style="text-align: center; color: #666; margin-bottom: 30px;">
+            Wähle eine Übung aus der Liste unten.
+        </p>
+
+        <div class="exercise-list" id="exerciseList">
+            <!-- Exercises will be injected here -->
+        </div>
+    </main>
+
+    <div id="install-prompt">
+        <span>App installieren für Offline-Nutzung</span>
+        <button id="installButton">Install</button>
+    </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful');
+                    }, err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+
+        // Populate List (This will be filled by the agent)
+        const exercises = [
+            "Adjektiv Satz Frei.html",
+            "Adjektiv Satz.html",
+            "Adjektive.html",
+            "Antonyme touch.html",
+            "Antonyme.html",
+            "Lücken.html",
+            "Lücken2.html",
+            "Lücken3.html",
+            "Nomen.html",
+            "Nominalisierung.html",
+            "Synonyme Drag.html",
+            "Synonyme touch.html",
+            "Synonyme.html",
+            "Übersetzung2.html",
+            "Verb Lücken.html",
+            "Verbalisierung.html",
+            "Verben Lücken2.html",
+            "Wortschatz.html"
+        ];
+
+        const list = document.getElementById('exerciseList');
+        exercises.forEach(filename => {
+            const name = filename.replace('.html', '');
+            const a = document.createElement('a');
+            a.href = filename;
+            a.className = 'exercise-card';
+            a.innerHTML = `<div class="exercise-title">${name}</div><div class="exercise-meta">Übung öffnen</div>`;
+            list.appendChild(a);
+        });
+        /* 
+           We will auto-populate this list based on the files we identify.
+           Ideally, we would parse the <title> from each file, but for now we can rely on filenames.
+        */
+
+        // Install Prompt Logic
+        let deferredPrompt;
+        const installPrompt = document.getElementById('install-prompt');
+        const installButton = document.getElementById('installButton');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installPrompt.style.display = 'flex';
+        });
+
+        installButton.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    installPrompt.style.display = 'none';
+                }
+                deferredPrompt = null;
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>
